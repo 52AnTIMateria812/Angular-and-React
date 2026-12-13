@@ -1,0 +1,74 @@
+<div class="form-container">
+  <h2>Создать пост</h2>
+
+  <!-- [formGroup] связывает HTML-форму с нашей моделью postForm -->
+  <!-- (ngSubmit) вызывает метод onSubmit при отправке -->
+  <form [formGroup]="postForm" (ngSubmit)="onSubmit()">
+
+    <!-- Поле ЗАГОЛОВКА -->
+    <div class="form-group">
+      <label for="title">Заголовок</label>
+      <!-- formControlName связывает этот input с контролом 'title' в форме -->
+      <input
+        id="title"
+        type="text"
+        formControlName="title"
+        placeholder="Введите заголовок (мин. 3 символа)"
+      >
+
+      <!-- Блок ошибок. Показывается, ТОЛЬКО если поле 'title' невалидно
+           И пользователь его уже "тронул" (пытался взаимодействовать) -->
+      @if (title?.invalid && title?.touched) {
+        <div class="error">
+          @if (title?.errors?.['required']) {
+            <small>Заголовок обязателен</small>
+          }
+          @if (title?.errors?.['minlength']) {
+            <small>Минимум 3 символа</small>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Поле ТЕКСТА -->
+    <div class="form-group">
+      <label for="body">Текст поста</label>
+      <textarea
+        id="body"
+        formControlName="body"
+        rows="4"
+        placeholder="Введите текст (мин. 10 символов)"
+      ></textarea>
+
+      @if (body?.invalid && body?.touched) {
+        <div class="error">
+          @if (body?.errors?.['required']) {
+            <small>Текст обязателен</small>
+          }
+          @if (body?.errors?.['minlength']) {
+            <small>Минимум 10 символов</small>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Кнопка отправки -->
+    <!-- [disabled]="postForm.invalid || isSubmitting" делает кнопку неактивной,
+         пока вся форма не пройдёт валидацию -->
+    <button type="submit" [disabled]="postForm.invalid || isSubmitting">
+      {{ isSubmitting ? 'Отправка...' : 'Отправить' }}
+    </button>
+
+    @if (successMessage) {
+      <p role="status">{{ successMessage }}</p>
+    }
+    @if (errorMessage) {
+      <p class="error" role="alert">{{ errorMessage }}</p>
+    }
+
+    <!-- Дополнительно: показываем текущее состояние формы для отладки -->
+    <p class="debug">
+      Статус формы: <strong>{{ postForm.valid ? 'Валидна' : 'Невалидна' }}</strong>
+    </p>
+  </form>
+</div>

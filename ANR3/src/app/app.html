@@ -1,0 +1,13 @@
+<nav class="main-nav">
+  <!-- routerLink — директива для навигации. Это аналог href, но без перезагрузки -->
+  <a routerLink="/">Главная</a>
+  <a routerLink="/contacts">Контакты</a>
+  <a routerLink="/posts">Посты</a>
+  <a routerLink="/create">Создать пост</a>
+  <a routerLink="/post-form">Форма поста</a>
+</nav>
+
+<hr>
+
+<!-- Сюда Angular будет вставлять компонент, соответствующий текущему URL -->
+<router-outlet></router-outlet>
